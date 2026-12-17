@@ -22,10 +22,28 @@ C#, ASP.NET MVC 5 (.NET Framework 4.8.1), Entity Framework 6 (Code First), ASP.N
 **Requirements:** Visual Studio 2022 with the ASP.NET workload and SQL Server LocalDB.
 
 1. Clone the repository and open `WebAppSosteniaPlus/WebAppSosteniaPlus.sln`.
-2. Restore the NuGet packages.
-3. Create the `WebAppSosteniaPlus/App_Data` folder if it does not exist.
-4. Run `Update-Database` in the Package Manager Console.
-5. Press `F5` to launch the application in IIS Express.
+2. Restore the NuGet packages (right-click the solution > **Restore NuGet Packages**).
+3. Open **Tools > NuGet Package Manager > Package Manager Console** and reinstall the Roslyn compiler:
+
+   ```powershell
+   Update-Package Microsoft.CodeDom.Providers.DotNetCompilerPlatform -Reinstall -ProjectName WebAppSosteniaPlus
+   ```
+
+4. Create the `WebAppSosteniaPlus/App_Data` folder if it does not exist.
+5. Delete any previous copy of the database:
+   1. Open **View > SQL Server Object Explorer**.
+   2. Expand **SQL Server > (localdb)\MSSQLLocalDB > Databases**.
+   3. If there is a database named `aspnet-WebAppSosteniaPlus-...`, right-click it, select **Delete**, check **Close existing connections** and confirm.
+
+   > **Warning:** this permanently removes all data stored in that database.
+
+6. In the Package Manager Console, create the database:
+
+   ```powershell
+   Update-Database
+   ```
+
+7. Build the solution and press `F5` to launch the application in IIS Express.
 
 ## Project structure
 | Folder | Contents |
