@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - SosteniaPlus</title>
+    @Styles.Render("~/Content/css")
+    <style>
+        body {
+            background: #ffffff !important;
+        }
+
+        /* Imágenes de fondo rotativas */
+        .fondo-rotativo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .fondo-rotativo div {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: rotarFondo 60s infinite;
+        }
+
+        .fondo-rotativo .f1 { background-image: url('@Url.Content("~/Content/Images/Fondo1.jpg")'); animation-delay: -1.8s; }
+        .fondo-rotativo .f2 { background-image: url('@Url.Content("~/Content/Images/Fondo2.jpg")'); animation-delay: 18.2s; }
+        .fondo-rotativo .f3 { background-image: url('@Url.Content("~/Content/Images/Fondo3.jpg")'); animation-delay: 38.2s; }
+
+        @@keyframes rotarFondo {
+            0%   { opacity: 0; }
+            3%   { opacity: 1; }
+            33%  { opacity: 1; }
+            36%  { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        @@media (prefers-reduced-motion: reduce) {
+            .fondo-rotativo div { animation: none; }
+            .fondo-rotativo .f1 { opacity: 1; }
+        }
+
+        /* Barra de navegación */
+        .navbar-sostenia {
+            background: linear-gradient(90deg, #0b3d2e 0%, #11634a 60%, #1b9c85 100%);
+            border-bottom: 3px solid #84cc16;
+            box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .2);
+        }
+        .navbar-sostenia .navbar-brand {
+            font-weight: 700;
+            letter-spacing: .02em;
+            color: #fff;
+        }
+        .navbar-sostenia .navbar-brand:hover { color: #bef264; }
+        .navbar-sostenia .nav-link,
+        .navbar-sostenia .navbar-text { color: #e6f7ee; }
+        .navbar-sostenia .nav-link:hover { color: #bef264; }
+
+        /* Panel del contenido */
+        .body-content {
+            background: rgba(232, 245, 233, 0.92);
+            border-radius: 16px;
+            border-top: 4px solid #198754;
+            box-shadow: 0 .75rem 1.75rem rgba(0, 0, 0, .15);
+            margin-top: 24px;
+            margin-bottom: 24px;
+            padding: 24px;
+        }
+
+        /* Pie */
+        .pie-sostenia {
+            color: #31543f;
+            font-size: .9rem;
+        }
+        .pie-sostenia a { color: #146c43; font-weight: 600; text-decoration: none; }
+        .pie-sostenia a:hover { color: #0b3d2e; text-decoration: underline; }
+        .body-content hr { border-color: #198754; opacity: .35; }
+    </style>
+    @Scripts.Render("~/bundles/modernizr")
+
+</head>
+<body>
+    <div class="fondo-rotativo" aria-hidden="true">
+        <div class="f1"></div>
+        <div class="f2"></div>
+        <div class="f3"></div>
+    </div>
+
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark navbar-sostenia">
+        <div class="container">
+            @Html.ActionLink("SosteniaPlus", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                </ul>
+                @Html.Partial("_LoginPartial")
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer class="pie-sostenia d-flex justify-content-between">
+            <p class="mb-0">&copy; @DateTime.Now.Year - SosteniaPlus</p>
+            <p class="mb-0">@Html.ActionLink("Acerca de", "About", "Home")</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

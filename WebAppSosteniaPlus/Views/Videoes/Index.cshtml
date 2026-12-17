@@ -1,0 +1,222 @@
+﻿@model IEnumerable<WebAppSosteniaPlus.Models.Video>
+@using Microsoft.AspNet.Identity
+@using WebAppSosteniaPlus.Models
+
+@{
+    ViewBag.Title = "Vídeos";
+    string currentUserId = User.Identity.GetUserId();
+}
+
+<style>
+    .pagina-video {
+        --acento: #059669;
+        --acento-claro: #10b981;
+    }
+
+    .video-card {
+        border: 1px solid #d1e7dd;
+        border-radius: 12px;
+        height: 100%;
+        overflow: hidden;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+        .video-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(5, 150, 105, .15);
+        }
+
+        .video-card .card-header {
+            background: linear-gradient(135deg, var(--acento), var(--acento-claro));
+            color: #fff;
+            border: 0;
+            padding: 15px;
+        }
+
+        .video-card dt {
+            font-weight: 600;
+            color: var(--acento);
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+        }
+
+        .video-card dd {
+            margin-bottom: .6rem;
+        }
+
+        .video-card .resumen {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+    .btn-video {
+        background-color: var(--acento);
+        border-color: var(--acento);
+        color: #fff;
+    }
+
+        .btn-video:hover {
+            background-color: #047857;
+            border-color: #047857;
+            color: #fff;
+        }
+
+    .btn-valoraciones {
+        color: #8A6500;
+        background-color: #fffdf5;
+        border: 1px solid #D4A017;
+        font-weight: 600;
+    }
+
+        .btn-valoraciones:hover {
+            color: #765500;
+            background-color: #FFF3C4;
+            border-color: #B8860B;
+        }
+
+    .titulo-video {
+        color: var(--acento);
+        font-weight: 700;
+    }
+
+    .video-acciones-principales {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+    }
+
+        .video-acciones-principales a {
+            flex: 1;
+            text-align: center;
+            padding: 9px 12px;
+        }
+
+    .video-valorar {
+        text-align: center;
+        margin-top: 12px;
+    }
+
+        .video-valorar a {
+            color: var(--acento);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .video-valorar a:hover {
+                color: #047857;
+                text-decoration: underline;
+            }
+
+    .video-acciones-secundarias {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #eeeeee;
+    }
+</style>
+
+<div class="pagina-video">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="mb-0 titulo-video">Vídeos</h2>
+            <p class="text-muted mb-0">Vídeos y recursos audiovisuales registrados.</p>
+        </div>
+
+        @Html.ActionLink("+ Nuevo vídeo", "Create", null, new { @class = "btn btn-video" })
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col">
+
+                    <div class="card video-card h-100 shadow-sm">
+
+                        <div class="card-header">
+                            <h5 class="card-title mb-1 fw-bold">@Html.DisplayFor(modelItem => item.Titulo)</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <dl class="mb-0">
+
+                                <dt>Autores</dt>
+                                <dd>@Html.DisplayFor(modelItem => item.Autores)</dd>
+
+                                <dt>Palabras clave</dt>
+                                <dd>@Html.DisplayFor(modelItem => item.PalabrasClave)</dd>
+
+                                <dt>Resumen</dt>
+                                <dd class="resumen">@Html.DisplayFor(modelItem => item.Resumen)</dd>
+
+                                <dt>Duración</dt>
+                                <dd>@Html.DisplayFor(modelItem => item.Duracion)</dd>
+
+                                <dt>Fecha</dt>
+                                <dd>@Html.DisplayFor(modelItem => item.Fecha)</dd>
+
+                                <dt>URL</dt>
+                                <dd class="mb-0">
+                                    @if (!String.IsNullOrEmpty(item.Url))
+                                    {
+                                        <a href="@item.Url" target="_blank" rel="noopener noreferrer">Ver vídeo</a>
+                                    }
+                                </dd>
+
+                            </dl>
+
+                        </div>
+
+                        <div class="card-footer bg-white border-0 pb-3">
+
+                            <div class="video-acciones-principales">
+
+                                @Html.ActionLink("Detalles", "Details", new { id = item.VideoId }, new { @class = "btn btn-video btn-sm" })
+
+                                @Html.ActionLink("★ Ver valoraciones", "Index", "Valoraciones", new { recursoID = item.VideoId, tipoRecurso = TipoRecurso.Video }, new { @class = "btn btn-valoraciones btn-sm" })
+
+                            </div>
+
+                            <div class="video-valorar">
+                                @Html.ActionLink("☆ Escribir una valoración", "Create", "Valoraciones", new { recursoID = item.VideoId, tipoRecurso = TipoRecurso.Video }, null)
+                            </div>
+
+                            @if (User.Identity.IsAuthenticated && item.UserId == currentUserId)
+                            {
+                                <div class="video-acciones-secundarias">
+
+                                    @Html.ActionLink("Editar", "Edit", new { id = item.VideoId }, new { @class = "btn btn-outline-secondary btn-sm" })
+
+                                    @Html.ActionLink("Eliminar", "Delete", new { id = item.VideoId }, new { @class = "btn btn-outline-danger btn-sm" })
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-4">
+            No hay vídeos registrados.
+        </div>
+    }
+
+</div>

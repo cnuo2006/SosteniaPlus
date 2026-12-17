@@ -1,0 +1,88 @@
+﻿@model WebAppSosteniaPlus.Models.TFT
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "Detalle del TFT";
+    bool esPropietario = Request.IsAuthenticated && Model.UserId == User.Identity.GetUserId();
+}
+
+<style>
+    .form-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .form-card .card-header {
+            background: linear-gradient(135deg, #15803d, #22c55e);
+            color: #fff;
+            border: 0;
+        }
+
+        .form-card dt {
+            font-size: .8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #15803d;
+        }
+
+        .form-card dd {
+            margin-bottom: .9rem;
+        }
+
+    .btn-tft {
+        background-color: #15803d;
+        border-color: #15803d;
+        color: #fff;
+    }
+
+        .btn-tft:hover {
+            background-color: #166534;
+            border-color: #166534;
+            color: #fff;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card form-card shadow-sm">
+            <div class="card-header py-3">
+                <h2 class="h4 mb-0">@Html.DisplayFor(model => model.Titulo)</h2>
+                <small>Detalle del TFT</small>
+            </div>
+
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Tipo)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Tipo)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.AutorDirectores)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.AutorDirectores)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Anio)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Anio)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Resumen)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Resumen)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.PalabrasClave)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.PalabrasClave)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Url)</dt>
+                    <dd class="col-sm-8 text-break">@Html.DisplayFor(model => model.Url)</dd>
+                </dl>
+
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+                    @Html.ActionLink("Volver al listado", "Index", null, new { @class = "btn btn-outline-secondary" })
+                    @if (esPropietario)
+                    {
+                        @Html.ActionLink("Editar", "Edit", new { id = Model.TFTId }, new { @class = "btn btn-tft px-4" })
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

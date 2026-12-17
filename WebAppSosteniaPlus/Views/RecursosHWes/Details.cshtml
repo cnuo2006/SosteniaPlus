@@ -1,0 +1,94 @@
+﻿@model WebAppSosteniaPlus.Models.RecursosHW
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "Detalle del recurso HW";
+    bool esPropietario = Request.IsAuthenticated && Model.UserId == User.Identity.GetUserId();
+}
+
+<style>
+    .form-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .form-card .card-header {
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: #fff;
+            border: 0;
+        }
+
+        .form-card dt {
+            font-size: .8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #0f766e;
+        }
+
+        .form-card dd {
+            margin-bottom: .9rem;
+        }
+
+    .btn-hw {
+        background-color: #0f766e;
+        border-color: #0f766e;
+        color: #fff;
+    }
+
+        .btn-hw:hover {
+            background-color: #0b5c56;
+            border-color: #0b5c56;
+            color: #fff;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card form-card shadow-sm">
+            <div class="card-header py-3">
+                <h2 class="h4 mb-0">@Html.DisplayFor(model => model.Nombre)</h2>
+                <small>Detalle del recurso HW</small>
+            </div>
+
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.TipoRecurso)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.TipoRecurso)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Magnitudes)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Magnitudes)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Ubicacion)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Ubicacion)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Fabricante)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Fabricante)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaAdquisicion)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.FechaAdquisicion)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FechaImplantacion)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.FechaImplantacion)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.ObjetivoImplantacion)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.ObjetivoImplantacion)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.PalabrasClave)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.PalabrasClave)</dd>
+                </dl>
+
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+                    @Html.ActionLink("Volver al listado", "Index", null, new { @class = "btn btn-outline-secondary" })
+                    @if (esPropietario)
+                    {
+                        @Html.ActionLink("Editar", "Edit", new { id = Model.RecursoHWID }, new { @class = "btn btn-hw px-4" })
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

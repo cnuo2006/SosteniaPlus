@@ -1,0 +1,142 @@
+﻿@model WebAppSosteniaPlus.Models.TFT
+
+@{
+    ViewBag.Title = "Editar TFT";
+}
+
+<style>
+    .form-control, .form-select {
+        max-width: none;
+    }
+
+    .form-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .form-card .card-header {
+            background: linear-gradient(135deg, #15803d, #22c55e);
+            color: #fff;
+            border: 0;
+        }
+
+    .seccion {
+        font-size: .8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: #15803d;
+    }
+
+    .btn-tft {
+        background-color: #15803d;
+        border-color: #15803d;
+        color: #fff;
+    }
+
+        .btn-tft:hover {
+            background-color: #166534;
+            border-color: #166534;
+            color: #fff;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card form-card shadow-sm">
+            <div class="card-header py-3">
+                <h2 class="h4 mb-0">Editar TFT</h2>
+                <small>Modifica los datos del trabajo fin de título</small>
+            </div>
+
+            <div class="card-body p-4">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                    @Html.HiddenFor(model => model.TFTId)
+
+                    <p class="seccion mb-3">Identificación</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-8">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.Titulo, new { @class = "form-control", placeholder = "Título" })
+                                @Html.LabelFor(m => m.Titulo)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Titulo, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                @Html.EnumDropDownListFor(m => m.Tipo, new { @class = "form-select" })
+                                @Html.LabelFor(m => m.Tipo)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Tipo, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-8">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.AutorDirectores, new { @class = "form-control", placeholder = "Autor o directores" })
+                                @Html.LabelFor(m => m.AutorDirectores)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.AutorDirectores, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                @Html.DropDownListFor(
+                                         m => m.Anio,
+                                         Enumerable.Range(1990, 111).Select(a => new SelectListItem
+                                         {
+                                             Text = a.ToString(),
+                                             Value = a.ToString()
+                                         }),
+                                         "-- Seleccione un año --",
+                                         new { @class = "form-select" }
+                                     )
+                                @Html.LabelFor(m => m.Anio)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Anio, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <p class="seccion mb-3">Descripción</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <div class="form-floating">
+                                @Html.TextAreaFor(m => m.Resumen, new { @class = "form-control", placeholder = "Resumen", style = "height: 110px;" })
+                                @Html.LabelFor(m => m.Resumen)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Resumen, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <p class="seccion mb-3">Información adicional</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.PalabrasClave, new { @class = "form-control", placeholder = "Palabras clave" })
+                                @Html.LabelFor(m => m.PalabrasClave)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.PalabrasClave, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.Url, new { @class = "form-control", placeholder = "URL" })
+                                @Html.LabelFor(m => m.Url)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Url, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-outline-secondary" })
+                        <button type="submit" class="btn btn-tft px-4">Guardar cambios</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

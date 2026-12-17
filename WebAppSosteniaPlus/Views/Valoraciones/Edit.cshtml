@@ -1,0 +1,164 @@
+﻿
+@model WebAppSosteniaPlus.Models.Valoracion
+
+@{
+    ViewBag.Title = "Editar valoración";
+}
+
+<style>
+    .valoracion-container {
+        max-width: 700px;
+        margin: 30px auto;
+        padding: 30px;
+        background: #FFFDF5;
+        border: 1px solid #F0D98A;
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(138, 101, 0, .08);
+    }
+
+        .valoracion-container h2 {
+            color: #8A6500;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .valoracion-container .form-control {
+            border: 1px solid #E5D9AE;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            box-shadow: none;
+        }
+
+            .valoracion-container .form-control:focus {
+                border-color: #D4A017;
+                box-shadow: 0 0 0 3px rgba(212, 160, 23, .12);
+            }
+
+        .valoracion-container label {
+            color: #765500;
+            font-weight: 600;
+        }
+
+    .estrellas {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 5px;
+        font-size: 35px;
+        margin: 5px 0 10px;
+    }
+
+        .estrellas input {
+            display: none;
+        }
+
+        .estrellas label {
+            color: #D8D1BF;
+            cursor: pointer;
+            transition: color .2s;
+            font-size: 35px;
+        }
+
+            .estrellas input:checked ~ label,
+            .estrellas label:hover,
+            .estrellas label:hover ~ label {
+                color: #D4A017;
+            }
+
+    .valoracion-separador {
+        border-color: #F0D98A;
+        margin: 22px 0;
+    }
+
+    .btn-valoracion {
+        background: linear-gradient(135deg, #D4A017, #B8860B);
+        color: white;
+        border: 1px solid #D4A017;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all .2s ease;
+    }
+
+        .btn-valoracion:hover {
+            background: linear-gradient(135deg, #B8860B, #946B00);
+            border-color: #946B00;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+    .btn-cancelar-valoracion {
+        background: transparent;
+        color: #8A6500;
+        border: 1px solid #D4A017;
+        padding: 10px 22px;
+        border-radius: 8px;
+    }
+
+        .btn-cancelar-valoracion:hover {
+            background: #FFF3C4;
+            color: #765500;
+            border-color: #B8860B;
+        }
+
+    .valoracion-botones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 25px;
+    }
+</style>
+
+<div class="valoracion-container">
+
+    <h2>Editar valoración</h2>
+
+    <hr class="valoracion-separador" />
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(model => model.ValoracionID)
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Titulo, "Título")
+            @Html.TextBoxFor(model => model.Titulo, new { @class = "form-control", placeholder = "Escribe el título de tu valoración" })
+            @Html.ValidationMessageFor(model => model.Titulo, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <label>Puntuación</label>
+
+            <div class="estrellas">
+                @for (int i = 5; i >= 1; i--)
+                {
+                    <input type="radio" id="estrella-@i" name="Voto" value="@i" @(Model.Voto == i ? "checked" : "") />
+                    <label for="estrella-@i">&#9733;</label>
+                }
+            </div>
+
+            @Html.ValidationMessageFor(model => model.Voto, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Descripcion, "Descripción")
+            @Html.TextAreaFor(model => model.Descripcion, new { @class = "form-control", rows = "5", placeholder = "Escribe tu opinión sobre el recurso" })
+            @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+        </div>
+
+        <hr class="valoracion-separador" />
+
+        <div class="valoracion-botones">
+            <input type="submit" value="Guardar cambios" class="btn btn-valoracion" />
+            @Html.ActionLink("Cancelar", "Index", new { recursoID = Model.RecursoID, tipoRecurso = Model.TipoRecurso }, new { @class = "btn btn-cancelar-valoracion" })
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

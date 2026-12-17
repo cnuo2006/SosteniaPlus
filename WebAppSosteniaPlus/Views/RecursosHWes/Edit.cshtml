@@ -1,0 +1,147 @@
+﻿@model WebAppSosteniaPlus.Models.RecursosHW
+
+@{
+    ViewBag.Title = "Editar recurso HW";
+}
+
+<style>
+    .form-control, .form-select {
+        max-width: none;
+    }
+
+    .form-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .form-card .card-header {
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: #fff;
+            border: 0;
+        }
+
+    .seccion {
+        font-size: .8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: #0f766e;
+    }
+
+    .btn-hw {
+        background-color: #0f766e;
+        border-color: #0f766e;
+        color: #fff;
+    }
+
+        .btn-hw:hover {
+            background-color: #0b5c56;
+            border-color: #0b5c56;
+            color: #fff;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card form-card shadow-sm">
+            <div class="card-header py-3">
+                <h2 class="h4 mb-0">Editar recurso HW</h2>
+                <small>Modifica los datos del recurso</small>
+            </div>
+
+            <div class="card-body p-4">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                    @Html.HiddenFor(model => model.RecursoHWID)
+
+                    <p class="seccion mb-3">Identificación</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-7">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control", placeholder = "Nombre" })
+                                @Html.LabelFor(m => m.Nombre)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-floating">
+                                @Html.EnumDropDownListFor(m => m.TipoRecurso, new { @class = "form-select" })
+                                @Html.LabelFor(m => m.TipoRecurso)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.TipoRecurso, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-7">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.Magnitudes, new { @class = "form-control", placeholder = "Magnitudes" })
+                                @Html.LabelFor(m => m.Magnitudes)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Magnitudes, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-floating">
+                                @Html.EnumDropDownListFor(m => m.Ubicacion, new { @class = "form-select" })
+                                @Html.LabelFor(m => m.Ubicacion)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Ubicacion, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <p class="seccion mb-3">Fabricación y fechas</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.Fabricante, new { @class = "form-control", placeholder = "Fabricante" })
+                                @Html.LabelFor(m => m.Fabricante)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.Fabricante, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.FechaAdquisicion, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", placeholder = "Fecha" })
+                                @Html.LabelFor(m => m.FechaAdquisicion)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.FechaAdquisicion, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.FechaImplantacion, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", placeholder = "Fecha" })
+                                @Html.LabelFor(m => m.FechaImplantacion)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.FechaImplantacion, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <p class="seccion mb-3">Descripción</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <div class="form-floating">
+                                @Html.TextAreaFor(m => m.ObjetivoImplantacion, new { @class = "form-control", placeholder = "Objetivo", style = "height: 110px;" })
+                                @Html.LabelFor(m => m.ObjetivoImplantacion)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.ObjetivoImplantacion, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-12">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.PalabrasClave, new { @class = "form-control", placeholder = "Palabras clave" })
+                                @Html.LabelFor(m => m.PalabrasClave)
+                            </div>
+                            @Html.ValidationMessageFor(m => m.PalabrasClave, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-outline-secondary" })
+                        <button type="submit" class="btn btn-hw px-4">Guardar cambios</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

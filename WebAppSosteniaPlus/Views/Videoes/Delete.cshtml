@@ -1,0 +1,125 @@
+﻿@model WebAppSosteniaPlus.Models.Video
+
+@{
+    ViewBag.Title = "Eliminar vídeo";
+}
+
+<style>
+    .pagina-video {
+        --acento: #059669;
+        --acento-claro: #10b981;
+    }
+
+    .delete-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .delete-card .card-header {
+            background: linear-gradient(135deg, var(--acento), var(--acento-claro));
+            color: #fff;
+            border: 0;
+        }
+
+    .seccion {
+        font-size: .8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: var(--acento);
+    }
+
+    .delete-card dt {
+        font-weight: 600;
+        color: var(--acento);
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+    }
+
+    .delete-card dd {
+        margin-bottom: .8rem;
+    }
+
+    .btn-video {
+        background-color: var(--acento);
+        border-color: var(--acento);
+        color: #fff;
+    }
+
+        .btn-video:hover {
+            background-color: #047857;
+            border-color: #047857;
+            color: #fff;
+        }
+</style>
+
+<div class="pagina-video">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            <div class="card delete-card shadow-sm">
+
+                <div class="card-header py-3">
+                    <h4 class="mb-0">Eliminar vídeo</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="alert alert-warning">
+                        ¿Estás seguro de que deseas eliminar este vídeo? Esta acción no se puede deshacer.
+                    </div>
+
+                    <p class="seccion mb-3">Identificación</p>
+
+                    <dl class="mb-4">
+                        <dt>Título</dt>
+                        <dd>@Html.DisplayFor(model => model.Titulo)</dd>
+
+                        <dt>Autores</dt>
+                        <dd>@Html.DisplayFor(model => model.Autores)</dd>
+
+                        <dt>Duración</dt>
+                        <dd>@Html.DisplayFor(model => model.Duracion)</dd>
+
+                        <dt>Fecha</dt>
+                        <dd>@Html.DisplayFor(model => model.Fecha)</dd>
+                    </dl>
+
+                    <p class="seccion mb-3">Descripción</p>
+
+                    <dl class="mb-4">
+                        <dt>Resumen</dt>
+                        <dd>@Html.DisplayFor(model => model.Resumen)</dd>
+
+                        <dt>Palabras clave</dt>
+                        <dd>@Html.DisplayFor(model => model.PalabrasClave)</dd>
+                    </dl>
+
+                    <p class="seccion mb-3">Información adicional</p>
+
+                    <dl class="mb-4">
+                        <dt>URL</dt>
+                        <dd>
+                            @if (!String.IsNullOrEmpty(Model.Url))
+                            {
+                                <a href="@Model.Url" target="_blank" rel="noopener noreferrer">Ver vídeo</a>
+                            }
+                        </dd>
+                    </dl>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="d-flex justify-content-end gap-2">
+                            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-outline-secondary" })
+                            <button type="submit" class="btn btn-danger px-4">Eliminar vídeo</button>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

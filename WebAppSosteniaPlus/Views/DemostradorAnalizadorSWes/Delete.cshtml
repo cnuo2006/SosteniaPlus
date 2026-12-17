@@ -1,0 +1,86 @@
+﻿@model WebAppSosteniaPlus.Models.DemostradorAnalizadorSW
+
+@{
+    ViewBag.Title = "Borrar demostrador o analizador SW";
+}
+
+<style>
+    .form-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .form-card .card-header {
+            background: linear-gradient(135deg, #0e7490, #06b6d4);
+            color: #fff;
+            border: 0;
+        }
+
+        .form-card dt {
+            font-size: .8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #0e7490;
+        }
+
+        .form-card dd {
+            margin-bottom: .9rem;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card form-card shadow-sm">
+            <div class="card-header py-3">
+                <h2 class="h4 mb-0">Borrar demostrador o analizador SW</h2>
+                <small>Revisa los datos antes de confirmar</small>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="alert alert-danger">
+                    ¿Seguro que quieres borrar este recurso? Esta acción no se puede deshacer.
+                </div>
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Nombre)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Nombre)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Tipo)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Tipo)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Descripcion)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Descripcion)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Objetivo)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Objetivo)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Tecnologias)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Tecnologias)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.RecursosHWAsociados)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.RecursosHWAsociados)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Resultados)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Resultados)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.PalabrasClave)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.PalabrasClave)</dd>
+                </dl>
+
+                <hr />
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="d-flex justify-content-end gap-2">
+                        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-outline-secondary" })
+                        <button type="submit" class="btn btn-danger px-4">Borrar recurso</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

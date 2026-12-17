@@ -1,0 +1,662 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}
+
+<style>
+    /* ---------- Cabecera ---------- */
+    .hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        color: #fff;
+        background: linear-gradient(120deg, #0b3d2e, #11634a, #1b9c85, #11634a, #0b3d2e);
+        background-size: 300% 300%;
+        animation: degradadoHero 16s ease-in-out infinite;
+        box-shadow: 0 1rem 2rem rgba(11, 61, 46, .25);
+    }
+
+        .hero::before, .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 320px;
+            height: 320px;
+            top: -120px;
+            left: -90px;
+            background: rgba(163, 230, 53, .18);
+            animation: flotarA 9s ease-in-out infinite;
+        }
+
+        .hero::after {
+            width: 260px;
+            height: 260px;
+            bottom: -110px;
+            right: -60px;
+            background: rgba(45, 212, 191, .22);
+            animation: flotarB 11s ease-in-out infinite;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero > .particulas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+    .particulas .hoja {
+        position: absolute;
+        bottom: -30px;
+        left: var(--x);
+        width: var(--s);
+        height: var(--s);
+        background: #bef264;
+        border-radius: 0 100% 0 100%;
+        opacity: 0;
+        animation: subirHoja var(--t) linear infinite;
+        animation-delay: var(--d);
+    }
+
+        .particulas .hoja.turquesa {
+            background: #5eead4;
+        }
+
+    .hero .logo-circulo {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 1.2rem;
+        background: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: flotarLogo 4s ease-in-out infinite, pulsoAro 3s ease-out infinite;
+    }
+
+        .hero .logo-circulo img {
+            width: 105px;
+        }
+
+    .hero .etiqueta {
+        display: inline-block;
+        padding: .3rem 1rem;
+        margin-bottom: .9rem;
+        background: rgba(255, 255, 255, .16);
+        border: 1px solid rgba(255, 255, 255, .35);
+        border-radius: 50px;
+        font-size: .8rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        animation: entrada .8s ease both .15s;
+    }
+
+    .hero h1 {
+        font-size: 3.2rem;
+        font-weight: 800;
+        letter-spacing: -.02em;
+        animation: entrada .8s ease both .3s;
+    }
+
+        .hero h1 span {
+            color: #bef264;
+            display: inline-block;
+            animation: brilloTexto 3s ease-in-out infinite;
+        }
+
+    .hero .lead {
+        max-width: 640px;
+        margin: .6rem auto 0;
+        color: #d9f5e6;
+        animation: entrada .8s ease both .45s;
+    }
+
+    .hero .datos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .6rem;
+        margin-top: 1.6rem;
+    }
+
+    .hero .dato {
+        padding: .45rem 1.1rem;
+        border-radius: 50px;
+        font-size: .9rem;
+        background: rgba(255, 255, 255, .14);
+        border: 1px solid rgba(255, 255, 255, .28);
+        animation: entrada .8s ease both, flotarChip 4s ease-in-out infinite;
+    }
+
+        .hero .dato:nth-child(1) {
+            animation-delay: .6s, 1.4s;
+        }
+
+        .hero .dato:nth-child(2) {
+            animation-delay: .75s, 2s;
+        }
+
+        .hero .dato:nth-child(3) {
+            animation-delay: .9s, 2.6s;
+        }
+
+        .hero .dato:nth-child(4) {
+            animation-delay: 1.05s, 3.2s;
+        }
+
+    /* ---------- Animaciones ---------- */
+    @@keyframes degradadoHero {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    @@keyframes flotarA {
+        0%, 100% {
+            transform: translate(0, 0) scale(1);
+        }
+
+        50% {
+            transform: translate(40px, 30px) scale(1.12);
+        }
+    }
+
+    @@keyframes flotarB {
+        0%, 100% {
+            transform: translate(0, 0) scale(1);
+        }
+
+        50% {
+            transform: translate(-40px, -25px) scale(1.15);
+        }
+    }
+
+    @@keyframes subirHoja {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: .75;
+        }
+
+        90% {
+            opacity: .5;
+        }
+
+        100% {
+            transform: translateY(-560px) translateX(40px) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    @@keyframes flotarLogo {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    @@keyframes pulsoAro {
+        0% {
+            box-shadow: 0 0 0 0 rgba(255, 255, 255, .45);
+        }
+
+        100% {
+            box-shadow: 0 0 0 28px rgba(255, 255, 255, 0);
+        }
+    }
+
+    @@keyframes entrada {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes brilloTexto {
+        0%, 100% {
+            text-shadow: 0 0 0 rgba(190, 242, 100, 0);
+        }
+
+        50% {
+            text-shadow: 0 0 18px rgba(190, 242, 100, .75);
+        }
+    }
+
+    @@keyframes flotarChip {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-4px);
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .hero, .hero::before, .hero::after, .hero *, .particulas .hoja {
+            animation: none !important;
+        }
+
+        .particulas {
+            display: none;
+        }
+
+        .cf-item {
+            transition: none !important;
+        }
+    }
+
+    /* ---------- Título de sección ---------- */
+    .titulo-seccion {
+        text-align: center;
+        margin: 3rem 0 .5rem;
+    }
+
+        .titulo-seccion h2 {
+            color: #0b3d2e;
+            font-weight: 700;
+        }
+
+        .titulo-seccion .linea {
+            width: 80px;
+            height: 4px;
+            margin: 10px auto 0;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #84cc16, #14b8a6);
+        }
+
+        .titulo-seccion .ayuda {
+            color: #5b6b61;
+            font-size: .9rem;
+            margin-top: .6rem;
+        }
+
+    /* ---------- Carrusel con tarjeta central grande ---------- */
+    .cf {
+        position: relative;
+        user-select: none;
+    }
+
+    .cf-escenario {
+        position: relative;
+        height: 500px;
+        overflow: hidden;
+    }
+
+    .cf-item {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        width: 340px;
+        height: 430px;
+        transition: transform .55s cubic-bezier(.22, .8, .25, 1), opacity .55s ease, filter .55s ease;
+        will-change: transform, opacity;
+        filter: brightness(.88) saturate(.85);
+        cursor: pointer;
+    }
+
+        .cf-item.activo {
+            filter: none;
+            cursor: default;
+        }
+
+        /* En las tarjetas laterales solo se hace clic en la tarjeta, no en sus enlaces */
+        .cf-item:not(.activo) a {
+            pointer-events: none;
+        }
+
+    .card-recurso {
+        height: 100%;
+        border: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        border-top: 6px solid var(--acento);
+        box-shadow: 0 .5rem 1.2rem rgba(0, 0, 0, .15);
+        transition: box-shadow .2s ease;
+    }
+
+    .cf-item.activo .card-recurso {
+        box-shadow: 0 1.2rem 2.4rem rgba(11, 61, 46, .35);
+    }
+
+    .card-recurso .card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-recurso .card-title {
+        color: var(--acento);
+        font-weight: 700;
+    }
+
+    .card-recurso .card-text {
+        color: #4f5b53;
+    }
+
+    .btn-recurso {
+        margin-top: auto;
+        background-color: var(--acento);
+        border-color: var(--acento);
+        color: #fff;
+        border-radius: 50px;
+        padding: .45rem 1.6rem;
+    }
+
+        .btn-recurso:hover {
+            filter: brightness(.88);
+            color: #fff;
+        }
+
+    .cf-flecha {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #0b3d2e, #1b9c85);
+        color: #fff;
+        font-size: 1.5rem;
+        line-height: 1;
+        box-shadow: 0 .4rem 1rem rgba(11, 61, 46, .35);
+        z-index: 50;
+        transition: transform .15s ease, filter .15s ease;
+    }
+
+        .cf-flecha:hover {
+            transform: translateY(-50%) scale(1.12);
+            filter: brightness(1.15);
+        }
+
+        .cf-flecha.izq {
+            left: 4px;
+        }
+
+        .cf-flecha.der {
+            right: 4px;
+        }
+
+    .cf-puntos {
+        display: flex;
+        justify-content: center;
+        gap: .5rem;
+        margin-top: .5rem;
+    }
+
+        .cf-puntos button {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: 0;
+            border-radius: 50px;
+            background: #b7d8c5;
+            transition: width .25s ease, background .25s ease;
+        }
+
+            .cf-puntos button.activo {
+                width: 30px;
+                background: #198754;
+            }
+
+    @@media (max-width: 575.98px) {
+        .cf-item {
+            width: min(300px, 74vw);
+        }
+
+        .cf-escenario {
+            height: 480px;
+        }
+
+        .cf-flecha {
+            width: 40px;
+            height: 40px;
+        }
+    }
+</style>
+
+<main>
+    <section class="hero py-5 px-3 text-center">
+        <div class="particulas" aria-hidden="true">
+            <span class="hoja" style="--x:6%;  --s:14px; --t:9s;  --d:0s;"></span>
+            <span class="hoja turquesa" style="--x:16%; --s:10px; --t:12s; --d:2s;"></span>
+            <span class="hoja" style="--x:27%; --s:18px; --t:10s; --d:4s;"></span>
+            <span class="hoja turquesa" style="--x:38%; --s:12px; --t:13s; --d:1s;"></span>
+            <span class="hoja" style="--x:49%; --s:16px; --t:9s;  --d:5s;"></span>
+            <span class="hoja turquesa" style="--x:60%; --s:10px; --t:11s; --d:3s;"></span>
+            <span class="hoja" style="--x:71%; --s:20px; --t:14s; --d:6s;"></span>
+            <span class="hoja turquesa" style="--x:82%; --s:12px; --t:10s; --d:2.5s;"></span>
+            <span class="hoja" style="--x:91%; --s:15px; --t:12s; --d:7s;"></span>
+            <span class="hoja turquesa" style="--x:97%; --s:9px;  --t:9s;  --d:0.8s;"></span>
+        </div>
+
+        <div class="logo-circulo">
+            <img src="@Url.Content("~/Content/Images/LogoV2.png")" alt="SosteniaPlus" />
+        </div>
+        <span class="etiqueta">ETSISI · Sostenibilidad medioambiental</span>
+        <h1>Sostenia<span>Plus</span></h1>
+        <p class="lead">Las iniciativas medioambientales de la ETSISI, reunidas en un único lugar.</p>
+
+        <div class="datos">
+            <span class="dato">6 tipos de recursos</span>
+            <span class="dato">Consulta abierta a todos</span>
+            <span class="dato">Valora sin registrarte</span>
+            <span class="dato">Gestiona tus contenidos</span>
+        </div>
+    </section>
+
+    <div class="titulo-seccion">
+        <h2>Explora los recursos</h2>
+        <div class="linea"></div>
+        <p class="ayuda">Usa las flechas, desliza o pulsa una tarjeta lateral para moverte</p>
+    </div>
+
+    <div class="cf" id="carruselRecursos">
+        <button type="button" class="cf-flecha izq" id="cfPrev" aria-label="Anterior">&#10094;</button>
+        <button type="button" class="cf-flecha der" id="cfNext" aria-label="Siguiente">&#10095;</button>
+
+        <div class="cf-escenario" id="cfEscenario">
+            <div class="cf-item">
+                <div class="card card-recurso text-center" style="--acento:#0f766e;">
+                    <img src="@Url.Content("~/Content/Images/HW.jpg")" class="card-img-top" style="height:190px;object-fit:cover;" />
+                    <div class="card-body">
+                        <h2 class="h5 card-title">Recursos HW</h2>
+                        <p class="card-text">Sensores, estaciones meteorológicas, placas fotovoltaicas y otros equipos.</p>
+                        @Html.ActionLink("Ver recursos", "Index", "RecursosHWes", new { area = "" }, new { @class = "btn btn-recurso" })
+                    </div>
+                </div>
+            </div>
+            <div class="cf-item">
+                <div class="card card-recurso text-center" style="--acento:#0e7490;">
+                    <img src="@Url.Content("~/Content/Images/SW.jpg")" class="card-img-top" style="height:190px;object-fit:cover;" />
+                    <div class="card-body">
+                        <h2 class="h5 card-title">Demostradores y Analizadores SW</h2>
+                        <p class="card-text">Soluciones software que muestran o analizan la sostenibilidad.</p>
+                        @Html.ActionLink("Ver recursos", "Index", "DemostradorAnalizadorSWes", new { area = "" }, new { @class = "btn btn-recurso" })
+                    </div>
+                </div>
+            </div>
+            <div class="cf-item">
+                <div class="card card-recurso text-center" style="--acento:#15803d;">
+                    <img src="@Url.Content("~/Content/Images/TFT.jpg")" class="card-img-top" style="height:190px;object-fit:cover;" />
+                    <div class="card-body">
+                        <h2 class="h5 card-title">TFT</h2>
+                        <p class="card-text">Trabajos Fin de Grado, Fin de Máster y Tesis Doctorales.</p>
+                        @Html.ActionLink("Ver recursos", "Index", "TFTes", new { area = "" }, new { @class = "btn btn-recurso" })
+                    </div>
+                </div>
+            </div>
+            <div class="cf-item">
+                <div class="card card-recurso text-center" style="--acento:#65a30d;">
+                    <img src="@Url.Content("~/Content/Images/Actividades.jpg")" class="card-img-top" style="height:190px;object-fit:cover;" />
+                    <div class="card-body">
+                        <h2 class="h5 card-title">Actividades</h2>
+                        <p class="card-text">Carreras, hackatones, ferias, foros y otras actividades.</p>
+                        @Html.ActionLink("Ver recursos", "Index", "Actividades", new { area = "" }, new { @class = "btn btn-recurso" })
+                    </div>
+                </div>
+            </div>
+            <div class="cf-item">
+                <div class="card card-recurso text-center" style="--acento:#059669;">
+                    <img src="@Url.Content("~/Content/Images/Videos.jpg")" class="card-img-top" style="height:190px;object-fit:cover;" />
+                    <div class="card-body">
+                        <h2 class="h5 card-title">Vídeos</h2>
+                        <p class="card-text">Vídeos sobre las iniciativas medioambientales.</p>
+                        @Html.ActionLink("Ver recursos", "Index", "Videoes", new { area = "" }, new { @class = "btn btn-recurso" })
+                    </div>
+                </div>
+            </div>
+            <div class="cf-item">
+                <div class="card card-recurso text-center" style="--acento:#4d7c0f;">
+                    <img src="@Url.Content("~/Content/Images/Noticias.jpg")" class="card-img-top" style="height:190px;object-fit:cover;" />
+                    <div class="card-body">
+                        <h2 class="h5 card-title">Noticias</h2>
+                        <p class="card-text">Novedades y avances en sostenibilidad.</p>
+                        @Html.ActionLink("Ver recursos", "Index", "Noticiaes", new { area = "" }, new { @class = "btn btn-recurso" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cf-puntos" id="cfPuntos"></div>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        (function () {
+            var cont = document.getElementById('carruselRecursos');
+            var escenario = document.getElementById('cfEscenario');
+            var puntos = document.getElementById('cfPuntos');
+            var items = Array.prototype.slice.call(escenario.querySelectorAll('.cf-item'));
+            var n = items.length;
+            var a = 0;
+            var pausado = false;
+
+            // Puntos
+            items.forEach(function (_, i) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', 'Ir a la tarjeta ' + (i + 1));
+                b.addEventListener('click', function () { ir(i); });
+                puntos.appendChild(b);
+            });
+
+            function colocar() {
+                var w = items[0].offsetWidth;
+
+                items.forEach(function (el, i) {
+                    var d = ((i - a) % n + n) % n;
+                    if (d > n / 2) { d -= n; }
+
+                    var abs = Math.abs(d);
+                    var sg = d < 0 ? -1 : 1;
+                    var x = 0, s = 1, o = 1, z = 10, visible = true;
+
+                    if (abs === 1) { x = sg * w * 0.74; s = 0.78; o = 0.95; z = 5; }
+                    else if (abs === 2) { x = sg * w * 1.2; s = 0.58; o = 0.4; z = 2; }
+                    else if (abs > 2) { x = sg * w * 1.45; s = 0.5; o = 0; z = 0; visible = false; }
+
+                    el.style.transform = 'translateX(calc(-50% + ' + x + 'px)) scale(' + s + ')';
+                    el.style.opacity = o;
+                    el.style.zIndex = z;
+                    el.style.pointerEvents = visible ? 'auto' : 'none';
+                    el.classList.toggle('activo', d === 0);
+
+                    var enlaces = el.querySelectorAll('a');
+                    for (var k = 0; k < enlaces.length; k++) {
+                        enlaces[k].tabIndex = (d === 0) ? 0 : -1;
+                    }
+                });
+
+                for (var j = 0; j < puntos.children.length; j++) {
+                    puntos.children[j].className = (j === a) ? 'activo' : '';
+                }
+            }
+
+            function ir(i) {
+                a = ((i % n) + n) % n;
+                colocar();
+            }
+
+            function siguiente() { ir(a + 1); }
+            function anterior() { ir(a - 1); }
+
+            document.getElementById('cfNext').addEventListener('click', siguiente);
+            document.getElementById('cfPrev').addEventListener('click', anterior);
+
+            // Clic en una tarjeta lateral: pasa al centro
+            items.forEach(function (el, i) {
+                el.addEventListener('click', function (e) {
+                    if (!el.classList.contains('activo')) {
+                        e.preventDefault();
+                        ir(i);
+                    }
+                });
+            });
+
+            // Deslizar con el dedo
+            var inicioX = null;
+            escenario.addEventListener('touchstart', function (e) {
+                inicioX = e.touches[0].clientX;
+            }, { passive: true });
+            escenario.addEventListener('touchend', function (e) {
+                if (inicioX === null) { return; }
+                var dx = e.changedTouches[0].clientX - inicioX;
+                if (Math.abs(dx) > 50) { if (dx < 0) { siguiente(); } else { anterior(); } }
+                inicioX = null;
+            }, { passive: true });
+
+            // Teclado (flechas) mientras el ratón está encima o hay foco dentro
+            document.addEventListener('keydown', function (e) {
+                if (!pausado) { return; }
+                if (e.key === 'ArrowRight') { siguiente(); }
+                if (e.key === 'ArrowLeft') { anterior(); }
+            });
+
+            cont.addEventListener('mouseenter', function () { pausado = true; });
+            cont.addEventListener('mouseleave', function () { pausado = false; });
+            cont.addEventListener('focusin', function () { pausado = true; });
+            cont.addEventListener('focusout', function () { pausado = false; });
+
+            window.addEventListener('resize', colocar);
+
+            colocar();
+
+            var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reducir) {
+                setInterval(function () { if (!pausado) { siguiente(); } }, 5000);
+            }
+        })();
+    </script>
+}

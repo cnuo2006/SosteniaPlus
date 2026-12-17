@@ -1,0 +1,82 @@
+﻿@model WebAppSosteniaPlus.Models.Noticia
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "Detalle de la noticia";
+    bool esPropietario = Request.IsAuthenticated && Model.UserId == User.Identity.GetUserId();
+}
+
+<style>
+    .form-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .form-card .card-header {
+            background: linear-gradient(135deg, #475569, #64748b);
+            color: #fff;
+            border: 0;
+        }
+
+        .form-card dt {
+            font-size: .8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #475569;
+        }
+
+        .form-card dd {
+            margin-bottom: .9rem;
+        }
+
+    .btn-noticia {
+        background-color: #475569;
+        border-color: #475569;
+        color: #fff;
+    }
+
+        .btn-noticia:hover {
+            background-color: #334155;
+            border-color: #334155;
+            color: #fff;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card form-card shadow-sm">
+            <div class="card-header py-3">
+                <h2 class="h4 mb-0">@Html.DisplayFor(model => model.Titulo)</h2>
+                <small>Detalle de la noticia</small>
+            </div>
+
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Texto)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Texto)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Autor)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Autor)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.PalabrasClave)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.PalabrasClave)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Fecha)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Fecha)</dd>
+                </dl>
+
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+                    @Html.ActionLink("Volver al listado", "Index", null, new { @class = "btn btn-outline-secondary" })
+                    @if (esPropietario)
+                    {
+                        @Html.ActionLink("Editar", "Edit", new { id = Model.NoticiaId }, new { @class = "btn btn-noticia px-4" })
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

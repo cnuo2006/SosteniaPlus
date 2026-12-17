@@ -1,0 +1,241 @@
+﻿@model IEnumerable<WebAppSosteniaPlus.Models.DemostradorAnalizadorSW>
+@using Microsoft.AspNet.Identity
+@using WebAppSosteniaPlus.Models
+
+@{
+    ViewBag.Title = "Demostradores y Analizadores SW";
+    var currentUserId = User.Identity.GetUserId();
+}
+
+<style>
+    .pagina-sw {
+        --acento: #0e7490;
+        --acento-claro: #06b6d4;
+    }
+
+    .titulo-sw {
+        color: var(--acento);
+        font-weight: 700;
+    }
+
+    .btn-sw {
+        background-color: var(--acento);
+        border-color: var(--acento);
+        color: #fff;
+    }
+
+        .btn-sw:hover {
+            background-color: #0a5a70;
+            border-color: #0a5a70;
+            color: #fff;
+        }
+
+    .btn-valoraciones {
+        color: #8A6500;
+        background-color: #fffdf5;
+        border: 1px solid #D4A017;
+        font-weight: 600;
+    }
+
+        .btn-valoraciones:hover {
+            color: #765500;
+            background-color: #FFF3C4;
+            border-color: #B8860B;
+        }
+
+    .recurso-card {
+        border: 1px solid #cce7ed;
+        border-radius: 12px;
+        height: 100%;
+        overflow: hidden;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+        .recurso-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(14, 116, 144, .15);
+        }
+
+        .recurso-card .card-header {
+            background: linear-gradient(135deg, var(--acento), var(--acento-claro));
+            color: #fff;
+            border: 0;
+            padding: 15px;
+        }
+
+        .recurso-card .badge {
+            color: var(--acento);
+        }
+
+        .recurso-card dt {
+            font-weight: 600;
+            color: var(--acento);
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+        }
+
+        .recurso-card dd {
+            margin-bottom: .6rem;
+        }
+
+        .recurso-card .recorte {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+    .hw-acciones-principales {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+    }
+
+        .hw-acciones-principales a {
+            flex: 1;
+            text-align: center;
+            padding: 9px 12px;
+        }
+
+    .hw-valorar {
+        text-align: center;
+        margin-top: 12px;
+    }
+
+        .hw-valorar a {
+            color: var(--acento);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .hw-valorar a:hover {
+                color: #0a5a70;
+                text-decoration: underline;
+            }
+
+    .hw-acciones-secundarias {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #eeeeee;
+    }
+</style>
+
+<div class="pagina-sw">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="mb-0 titulo-sw">Demostradores y Analizadores SW</h2>
+            <p class="text-muted mb-0">
+                Soluciones software que muestran o analizan la sostenibilidad.
+            </p>
+        </div>
+            
+        @Html.ActionLink("+ Nuevo recurso", "Create", null, new { @class = "btn btn-sw" })
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col">
+
+                    <div class="card recurso-card h-100 shadow-sm">
+
+                        <div class="card-header">
+                            <h5 class="card-title mb-1 fw-bold">
+                                @Html.DisplayFor(modelItem => item.Nombre)
+                            </h5>
+
+                            <span class="badge bg-light">
+                                @Html.DisplayFor(modelItem => item.Tipo)
+                            </span>
+                        </div>
+
+                        <div class="card-body">
+
+                            <dl class="mb-0">
+
+                                <dt>Descripción</dt>
+                                <dd class="recorte">
+                                    @Html.DisplayFor(modelItem => item.Descripcion)
+                                </dd>
+
+                                <dt>Objetivo</dt>
+                                <dd class="recorte">
+                                    @Html.DisplayFor(modelItem => item.Objetivo)
+                                </dd>
+
+                                <dt>Tecnologías</dt>
+                                <dd>
+                                    @Html.DisplayFor(modelItem => item.Tecnologias)
+                                </dd>
+
+                                <dt>Recursos HW asociados</dt>
+                                <dd>
+                                    @Html.DisplayFor(modelItem => item.RecursosHWAsociados)
+                                </dd>
+
+                                <dt>Resultados</dt>
+                                <dd class="recorte">
+                                    @Html.DisplayFor(modelItem => item.Resultados)
+                                </dd>
+
+                                <dt>Palabras clave</dt>
+                                <dd class="mb-0">
+                                    @Html.DisplayFor(modelItem => item.PalabrasClave)
+                                </dd>
+
+                            </dl>
+
+                        </div>
+
+                        <div class="card-footer bg-white border-0 pb-3">
+
+                            <div class="hw-acciones-principales">
+
+                                @Html.ActionLink("Detalles", "Details", new { id = item.DemostradorAnalizadorSWId }, new { @class = "btn btn-sw btn-sm" })
+
+                                @Html.ActionLink("★ Ver valoraciones", "Index", "Valoraciones", new { recursoID = item.DemostradorAnalizadorSWId, tipoRecurso = TipoRecurso.DemostradorAnalizadorSW }, new { @class = "btn btn-valoraciones btn-sm" })
+
+                            </div>
+
+                            <div class="hw-valorar">
+                                @Html.ActionLink("☆ Escribir una valoración", "Create", "Valoraciones", new { recursoID = item.DemostradorAnalizadorSWId, tipoRecurso = TipoRecurso.DemostradorAnalizadorSW }, null)
+                            </div>
+
+                            @if (User.Identity.IsAuthenticated && item.UserId == currentUserId)
+                            {
+                                <div class="hw-acciones-secundarias">
+
+                                    @Html.ActionLink("Editar", "Edit", new { id = item.DemostradorAnalizadorSWId }, new { @class = "btn btn-outline-secondary btn-sm" })
+
+                                    @Html.ActionLink("Eliminar", "Delete", new { id = item.DemostradorAnalizadorSWId }, new { @class = "btn btn-outline-danger btn-sm" })
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-4">
+            No hay demostradores ni analizadores SW registrados.
+        </div>
+    }
+
+</div>

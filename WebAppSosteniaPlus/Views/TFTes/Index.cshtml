@@ -1,0 +1,224 @@
+﻿@model IEnumerable<WebAppSosteniaPlus.Models.TFT>
+@using Microsoft.AspNet.Identity
+@using WebAppSosteniaPlus.Models
+
+@{
+    ViewBag.Title = "TFT";
+    var currentUserId = User.Identity.GetUserId();
+}
+
+<style>
+    .pagina-tft {
+        --acento: #15803d;
+        --acento-claro: #22c55e;
+    }
+
+    .tft-card {
+        border: 1px solid #d1e7d8;
+        border-radius: 12px;
+        height: 100%;
+        overflow: hidden;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+        .tft-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(21, 128, 61, .15);
+        }
+
+        .tft-card .card-header {
+            background: linear-gradient(135deg, var(--acento), var(--acento-claro));
+            color: #fff;
+            border: 0;
+            padding: 15px;
+        }
+
+        .tft-card .badge {
+            color: var(--acento);
+        }
+
+        .tft-card dt {
+            font-weight: 600;
+            color: var(--acento);
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+        }
+
+        .tft-card dd {
+            margin-bottom: .6rem;
+        }
+
+        .tft-card .resumen {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+    .btn-tft {
+        background-color: var(--acento);
+        border-color: var(--acento);
+        color: #fff;
+    }
+
+        .btn-tft:hover {
+            background-color: #166534;
+            border-color: #166534;
+            color: #fff;
+        }
+
+    .btn-valoraciones {
+        color: #8A6500;
+        background-color: #fffdf5;
+        border: 1px solid #D4A017;
+        font-weight: 600;
+    }
+
+        .btn-valoraciones:hover {
+            color: #765500;
+            background-color: #FFF3C4;
+            border-color: #B8860B;
+        }
+
+    .titulo-tft {
+        color: var(--acento);
+        font-weight: 700;
+    }
+
+    .tft-acciones-principales {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+    }
+
+        .tft-acciones-principales a {
+            flex: 1;
+            text-align: center;
+            padding: 9px 12px;
+        }
+
+    .tft-valorar {
+        text-align: center;
+        margin-top: 12px;
+    }
+
+        .tft-valorar a {
+            color: var(--acento);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .tft-valorar a:hover {
+                color: #166534;
+                text-decoration: underline;
+            }
+
+    .tft-acciones-secundarias {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #eeeeee;
+    }
+</style>
+
+<div class="pagina-tft">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="mb-0 titulo-tft">Trabajos Fin de Titulación</h2>
+            <p class="text-muted mb-0">Consulta los trabajos fin de titulación registrados.</p>
+        </div>
+
+        @Html.ActionLink("+ Nueva TFT", "Create", null, new { @class = "btn btn-tft" })
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col">
+
+                    <div class="card tft-card h-100 shadow-sm">
+
+                        <div class="card-header">
+                            <h5 class="card-title mb-1 fw-bold">@Html.DisplayFor(modelItem => item.Titulo)</h5>
+                            <span class="badge bg-light">@Html.DisplayFor(modelItem => item.Tipo)</span>
+                        </div>
+
+                        <div class="card-body">
+
+                            <dl class="mb-0">
+
+                                <dt>Autor / Directores</dt>
+                                <dd>@Html.DisplayFor(modelItem => item.AutorDirectores)</dd>
+
+                                <dt>Año</dt>
+                                <dd>@Html.DisplayFor(modelItem => item.Anio)</dd>
+
+                                <dt>Resumen</dt>
+                                <dd class="resumen">@Html.DisplayFor(modelItem => item.Resumen)</dd>
+
+                                <dt>Palabras clave</dt>
+                                <dd>@Html.DisplayFor(modelItem => item.PalabrasClave)</dd>
+
+                                <dt>URL</dt>
+                                <dd class="mb-0">
+                                    @if (!String.IsNullOrEmpty(item.Url))
+                                    {
+                                        <a href="@item.Url" target="_blank" rel="noopener noreferrer">Consultar trabajo</a>
+                                    }
+                                </dd>
+
+                            </dl>
+
+                        </div>
+
+                        <div class="card-footer bg-white border-0 pb-3">
+
+                            <div class="tft-acciones-principales">
+
+                                @Html.ActionLink("Detalles", "Details", new { id = item.TFTId }, new { @class = "btn btn-tft btn-sm" })
+
+                                @Html.ActionLink("★ Ver valoraciones", "Index", "Valoraciones", new { recursoID = item.TFTId, tipoRecurso = TipoRecurso.TFT }, new { @class = "btn btn-valoraciones btn-sm" })
+
+                            </div>
+
+                            <div class="tft-valorar">
+                                @Html.ActionLink("☆ Escribir una valoración", "Create", "Valoraciones", new { recursoID = item.TFTId, tipoRecurso = TipoRecurso.TFT }, null)
+                            </div>
+
+                            @if (User.Identity.IsAuthenticated && item.UserId == currentUserId)
+                            {
+                                <div class="tft-acciones-secundarias">
+
+                                    @Html.ActionLink("Editar", "Edit", new { id = item.TFTId }, new { @class = "btn btn-outline-secondary btn-sm" })
+
+                                    @Html.ActionLink("Eliminar", "Delete", new { id = item.TFTId }, new { @class = "btn btn-outline-danger btn-sm" })
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-4">
+            No hay TFT registradas.
+        </div>
+    }
+
+</div>

@@ -1,0 +1,11 @@
+.vs/
+bin/
+obj/
+packages/
+target/
+.idea/
+App_Data/
+*.user
+*.suo
+usuarios.txt
+externals*.jar

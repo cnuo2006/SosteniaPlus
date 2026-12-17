@@ -1,0 +1,175 @@
+﻿
+@model IEnumerable<WebAppSosteniaPlus.Models.Valoracion>
+
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "Valoraciones";
+    string currentUserId = User.Identity.GetUserId();
+}
+
+<style>
+    .valoraciones-container {
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+
+    .valoraciones-header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #D4A017;
+    }
+
+        .valoraciones-header h2 {
+            color: #8A6500;
+            font-weight: 700;
+        }
+
+    .valoracion-card {
+        background: #FFFDF5;
+        border: 1px solid #F0D98A;
+        border-left: 5px solid #D4A017;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .valoracion-titulo {
+        color: #765500;
+        font-size: 19px;
+        font-weight: 700;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .valoracion-estrellas {
+        color: #D4A017;
+        font-size: 22px;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .valoracion-descripcion {
+        color: #555;
+        white-space: pre-wrap;
+        margin-bottom: 15px;
+    }
+
+    .valoracion-autor {
+        color: #888;
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .valoracion-acciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid #F0D98A;
+    }
+
+    .btn-valoracion {
+        background-color: #D4A017;
+        color: white;
+        border: 1px solid #D4A017;
+    }
+
+        .btn-valoracion:hover,
+        .btn-valoracion:focus {
+            background-color: #B8860B;
+            border-color: #B8860B;
+            color: white;
+        }
+
+    .btn-valoracion-borde {
+        background-color: transparent;
+        color: #9A7200;
+        border: 1px solid #D4A017;
+    }
+
+        .btn-valoracion-borde:hover,
+        .btn-valoracion-borde:focus {
+            background-color: #FFF3C4;
+            color: #765500;
+        }
+
+    .valoraciones-vacio {
+        background-color: #FFFDF5;
+        border: 1px dashed #D4A017;
+        border-radius: 10px;
+        padding: 25px;
+        text-align: center;
+        color: #765500;
+    }
+</style>
+
+<div class="valoraciones-container">
+
+    <div class="valoraciones-header">
+        <h2>Valoraciones</h2>
+        <p>Opiniones y puntuaciones de este recurso</p>
+    </div>
+
+    <p>
+        @Html.ActionLink("☆ Escribir una valoración", "Create", new { recursoID = ViewBag.RecursoID, tipoRecurso = ViewBag.TipoRecurso }, new { @class = "btn btn-valoracion" })
+    </p>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <div class="valoracion-card">
+
+                <h3 class="valoracion-titulo">
+                    @Html.DisplayFor(modelItem => item.Titulo)
+                </h3>
+
+                <div class="valoracion-estrellas">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= item.Voto)
+                        {
+                            <span>★</span>
+                        }
+                        else
+                        {
+                            <span style="color: #DDD;">☆</span>
+                        }
+                    }
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(item.Descripcion))
+                {
+                    <p class="valoracion-descripcion">@Html.DisplayFor(modelItem => item.Descripcion)</p>
+                }
+
+                <p class="valoracion-autor">
+                    @(item.UserId == null ? "Valoración anónima" : "Usuario registrado")
+                </p>
+
+                <div class="valoracion-acciones">
+
+                    @Html.ActionLink("Ver detalles", "Details", new { id = item.ValoracionID }, new { @class = "btn btn-valoracion-borde btn-sm" })
+
+                    @if (User.Identity.IsAuthenticated && item.UserId != null && item.UserId == currentUserId)
+                    {
+                        @Html.ActionLink("Editar", "Edit", new { id = item.ValoracionID }, new { @class = "btn btn-valoracion-borde btn-sm" })
+                        @Html.ActionLink("Eliminar", "Delete", new { id = item.ValoracionID }, new { @class = "btn btn-danger btn-sm" })
+                    }
+
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="valoraciones-vacio">
+            <h4>Aún no hay valoraciones</h4>
+            <p>Este recurso todavía no tiene ninguna valoración</p>
+        </div>
+    }
+
+</div>

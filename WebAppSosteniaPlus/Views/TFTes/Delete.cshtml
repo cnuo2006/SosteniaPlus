@@ -1,0 +1,98 @@
+﻿@model WebAppSosteniaPlus.Models.TFT
+
+@{
+    ViewBag.Title = "Eliminar TFT";
+}
+
+<style>
+    .delete-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .delete-card .card-header {
+            background: linear-gradient(135deg, #15803d, #22c55e);
+            color: #fff;
+            border: 0;
+        }
+
+    .seccion {
+        font-size: .8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: #15803d;
+    }
+
+    .dato-label {
+        font-weight: 600;
+        color: #15803d;
+    }
+
+    .btn-tft {
+        background-color: #15803d;
+        border-color: #15803d;
+        color: #fff;
+    }
+
+        .btn-tft:hover {
+            background-color: #166534;
+            border-color: #166534;
+            color: #fff;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card delete-card shadow-sm">
+            <div class="card-header py-3">
+                <h2 class="h4 mb-0">Eliminar TFT</h2>
+                <small>Confirma si deseas eliminar este trabajo fin de título</small>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="alert alert-warning">
+                    ¿Estás seguro de que deseas eliminar esta TFT? Esta acción no se puede deshacer.
+                </div>
+
+                <p class="seccion mb-3">Identificación</p>
+                <dl class="row mb-4">
+                    <dt class="col-sm-4 dato-label">@Html.DisplayNameFor(model => model.Titulo)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Titulo)</dd>
+
+                    <dt class="col-sm-4 dato-label">@Html.DisplayNameFor(model => model.Tipo)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Tipo)</dd>
+
+                    <dt class="col-sm-4 dato-label">@Html.DisplayNameFor(model => model.AutorDirectores)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.AutorDirectores)</dd>
+
+                    <dt class="col-sm-4 dato-label">@Html.DisplayNameFor(model => model.Anio)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Anio)</dd>
+                </dl>
+
+                <p class="seccion mb-3">Descripción</p>
+                <dl class="row mb-4">
+                    <dt class="col-sm-4 dato-label">@Html.DisplayNameFor(model => model.Resumen)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Resumen)</dd>
+
+                    <dt class="col-sm-4 dato-label">@Html.DisplayNameFor(model => model.PalabrasClave)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.PalabrasClave)</dd>
+
+                    <dt class="col-sm-4 dato-label">@Html.DisplayNameFor(model => model.Url)</dt>
+                    <dd class="col-sm-8 text-break">@Html.DisplayFor(model => model.Url)</dd>
+                </dl>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="d-flex justify-content-end gap-2">
+                        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-outline-secondary" })
+                        <button type="submit" class="btn btn-danger px-4">Eliminar TFT</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

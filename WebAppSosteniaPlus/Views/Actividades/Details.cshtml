@@ -1,0 +1,88 @@
+﻿@model WebAppSosteniaPlus.Models.Actividad
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "Detalle de la actividad";
+    bool esPropietario = Request.IsAuthenticated && Model.UserId == User.Identity.GetUserId();
+}
+
+<style>
+    .form-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .form-card .card-header {
+            background: linear-gradient(135deg, #65a30d, #84cc16);
+            color: #fff;
+            border: 0;
+        }
+
+        .form-card dt {
+            font-size: .8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #65a30d;
+        }
+
+        .form-card dd {
+            margin-bottom: .9rem;
+        }
+
+    .btn-actividad {
+        background-color: #65a30d;
+        border-color: #65a30d;
+        color: #fff;
+    }
+
+        .btn-actividad:hover {
+            background-color: #4d7c0f;
+            border-color: #4d7c0f;
+            color: #fff;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card form-card shadow-sm">
+            <div class="card-header py-3">
+                <h2 class="h4 mb-0">@Html.DisplayFor(model => model.Titulo)</h2>
+                <small>Detalle de la actividad</small>
+            </div>
+
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Tipo)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Tipo)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Proposito)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Proposito)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Destinatarios)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Destinatarios)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.RequisitosAsistencia)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.RequisitosAsistencia)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Fecha)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Fecha)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Url)</dt>
+                    <dd class="col-sm-8 text-break">@Html.DisplayFor(model => model.Url)</dd>
+                </dl>
+
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+                    @Html.ActionLink("Volver al listado", "Index", null, new { @class = "btn btn-outline-secondary" })
+                    @if (esPropietario)
+                    {
+                        @Html.ActionLink("Editar", "Edit", new { id = Model.ActividadID }, new { @class = "btn btn-actividad px-4" })
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

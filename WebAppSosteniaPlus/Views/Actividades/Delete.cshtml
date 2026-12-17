@@ -1,0 +1,83 @@
+﻿@model WebAppSosteniaPlus.Models.Actividad
+
+@{
+    ViewBag.Title = "Eliminar actividad";
+}
+
+<style>
+    .form-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .form-card .card-header {
+            background: linear-gradient(135deg, #65a30d, #84cc16);
+            color: #fff;
+            border: 0;
+        }
+
+        .form-card dt {
+            font-size: .8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #65a30d;
+        }
+
+        .form-card dd {
+            margin-bottom: .9rem;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card form-card shadow-sm">
+            <div class="card-header py-3">
+                <h2 class="h4 mb-0">Eliminar actividad</h2>
+                <small>Revisa los datos antes de confirmar</small>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="alert alert-danger">
+                    ¿Seguro que quieres eliminar esta actividad? Esta acción no se puede deshacer.
+                </div>
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Titulo)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Titulo)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Tipo)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Tipo)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Proposito)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Proposito)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Destinatarios)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Destinatarios)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.RequisitosAsistencia)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.RequisitosAsistencia)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Fecha)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Fecha)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Url)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Url)</dd>
+                </dl>
+
+                <hr />
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="d-flex justify-content-end gap-2">
+                        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-outline-secondary" })
+                        <button type="submit" class="btn btn-danger px-4">Eliminar actividad</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,170 @@
+﻿
+@model WebAppSosteniaPlus.Models.Valoracion
+
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "Detalles de la valoración";
+    string currentUserId = User.Identity.GetUserId();
+}
+
+<style>
+    .valoracion-container {
+        max-width: 700px;
+        margin: 30px auto;
+        padding: 30px;
+        background: #FFFDF5;
+        border: 1px solid #F0D98A;
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(138, 101, 0, .08);
+    }
+
+        .valoracion-container h2 {
+            color: #8A6500;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+    .valoracion-subtitulo {
+        color: #8A7200;
+        margin-bottom: 25px;
+        font-size: 14px;
+    }
+
+    .valoracion-dato {
+        margin-bottom: 25px;
+    }
+
+        .valoracion-dato dt {
+            color: #8A6500;
+            font-weight: 700;
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+            margin-bottom: 6px;
+        }
+
+        .valoracion-dato dd {
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+    .valoracion-titulo {
+        color: #765500;
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .estrellas {
+        color: #D4A017;
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+
+    .valoracion-autor {
+        display: inline-block;
+        background: #FFF3C4;
+        color: #765500;
+        border: 1px solid #F0D98A;
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .valoracion-separador {
+        border-color: #F0D98A;
+        margin: 22px 0;
+    }
+
+    .valoracion-botones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .btn-valoracion {
+        background: linear-gradient(135deg, #D4A017, #B8860B);
+        color: white;
+        border: 1px solid #D4A017;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+        .btn-valoracion:hover {
+            background: linear-gradient(135deg, #B8860B, #946B00);
+            border-color: #946B00;
+            color: white;
+        }
+
+    .btn-volver-valoracion {
+        background: transparent;
+        color: #8A6500;
+        border: 1px solid #D4A017;
+        padding: 10px 22px;
+        border-radius: 8px;
+    }
+
+        .btn-volver-valoracion:hover {
+            background: #FFF3C4;
+            color: #765500;
+            border-color: #B8860B;
+        }
+</style>
+
+<div class="valoracion-container">
+
+    <h2>Detalles de la valoración</h2>
+    <p class="valoracion-subtitulo">Información completa de la opinión publicada.</p>
+
+    <hr class="valoracion-separador" />
+
+    <dl class="valoracion-dato">
+
+        <dt>Título</dt>
+        <dd class="valoracion-titulo">@Html.DisplayFor(model => model.Titulo)</dd>
+
+        <dt>Puntuación</dt>
+        <dd>
+            <span class="estrellas">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    if (i <= Model.Voto)
+                    {
+                        @:&#9733;
+                    }
+                    else
+                    {
+                        @:&#9734;
+                    }
+                }
+            </span>
+            <span>(@Model.Voto/5)</span>
+        </dd>
+
+        <dt>Descripción</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Descripcion) ? "Sin descripción" : Model.Descripcion)</dd>
+
+        <dt>Autor</dt>
+        <dd>
+            <span class="valoracion-autor">@(Model.UserId == null ? "Valoración anónima" : "Usuario registrado")</span>
+        </dd>
+
+    </dl>
+
+    <hr class="valoracion-separador" />
+
+    <div class="valoracion-botones">
+
+        @if (User.Identity.IsAuthenticated && Model.UserId != null && Model.UserId == currentUserId)
+        {
+            @Html.ActionLink("Editar valoración", "Edit", new { id = Model.ValoracionID }, new { @class = "btn btn-valoracion" })
+        }
+
+        @Html.ActionLink("Volver a las valoraciones", "Index", new { recursoID = Model.RecursoID, tipoRecurso = Model.TipoRecurso }, new { @class = "btn btn-volver-valoracion" })
+
+    </div>
+
+</div>

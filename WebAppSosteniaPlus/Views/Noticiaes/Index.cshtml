@@ -1,0 +1,212 @@
+﻿@model IEnumerable<WebAppSosteniaPlus.Models.Noticia>
+@using Microsoft.AspNet.Identity
+@using WebAppSosteniaPlus.Models
+
+@{
+    ViewBag.Title = "Noticias";
+    var currentUserId = User.Identity.GetUserId();
+}
+
+<style>
+    .pagina-noticias {
+        --acento: #475569;
+        --acento-claro: #64748b;
+    }
+
+    .titulo-noticias {
+        color: var(--acento);
+        font-weight: 700;
+    }
+
+    .btn-noticias {
+        background-color: var(--acento);
+        border-color: var(--acento);
+        color: #fff;
+    }
+
+        .btn-noticias:hover {
+            background-color: #334155;
+            border-color: #334155;
+            color: #fff;
+        }
+
+    .btn-valoraciones {
+        color: #8A6500;
+        background-color: #fffdf5;
+        border: 1px solid #D4A017;
+        font-weight: 600;
+    }
+
+        .btn-valoraciones:hover {
+            color: #765500;
+            background-color: #FFF3C4;
+            border-color: #B8860B;
+        }
+
+    .noticia-card {
+        border: 1px solid #dbe1e8;
+        border-radius: 12px;
+        height: 100%;
+        overflow: hidden;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+        .noticia-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(71, 85, 105, .15);
+        }
+
+        .noticia-card .card-header {
+            background: linear-gradient(135deg, var(--acento), var(--acento-claro));
+            color: #fff;
+            border: 0;
+            padding: 15px;
+        }
+
+        .noticia-card dt {
+            font-weight: 600;
+            color: var(--acento);
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+        }
+
+        .noticia-card dd {
+            margin-bottom: .6rem;
+        }
+
+        .noticia-card .recorte {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+    .noticias-acciones-principales {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+    }
+
+        .noticias-acciones-principales a {
+            flex: 1;
+            text-align: center;
+            padding: 9px 12px;
+        }
+
+    .noticias-valorar {
+        text-align: center;
+        margin-top: 12px;
+    }
+
+        .noticias-valorar a {
+            color: var(--acento);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .noticias-valorar a:hover {
+                color: #334155;
+                text-decoration: underline;
+            }
+
+    .noticias-acciones-secundarias {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #eeeeee;
+    }
+</style>
+
+<div class="pagina-noticias">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="mb-0 titulo-noticias">Noticias</h2>
+            <p class="text-muted mb-0">Últimas noticias y novedades sobre sostenibilidad.</p>
+        </div>
+
+        @Html.ActionLink("+ Nueva noticia", "Create", null, new { @class = "btn btn-noticias" })
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col">
+
+                    <div class="card noticia-card h-100 shadow-sm">
+
+                        <div class="card-header">
+                            <h5 class="card-title mb-1 fw-bold">@Html.DisplayFor(modelItem => item.Titulo)</h5>
+                            <small>@Html.DisplayFor(modelItem => item.Autor)</small>
+                        </div>
+
+                        <div class="card-body">
+
+                            <dl class="mb-0">
+
+                                <dt>Texto</dt>
+                                <dd class="recorte">@Html.DisplayFor(modelItem => item.Texto)</dd>
+
+                                <dt>Autor</dt>
+                                <dd>@Html.DisplayFor(modelItem => item.Autor)</dd>
+
+                                <dt>Palabras clave</dt>
+                                <dd>@Html.DisplayFor(modelItem => item.PalabrasClave)</dd>
+
+                                <dt>Fecha</dt>
+                                <dd class="mb-0">@Html.DisplayFor(modelItem => item.Fecha)</dd>
+
+                            </dl>
+
+                        </div>
+
+                        <div class="card-footer bg-white border-0 pb-3">
+
+                            <div class="noticias-acciones-principales">
+
+                                @Html.ActionLink("Detalles", "Details", new { id = item.NoticiaId }, new { @class = "btn btn-noticias btn-sm" })
+
+                                @Html.ActionLink("★ Ver valoraciones", "Index", "Valoraciones", new { recursoID = item.NoticiaId, tipoRecurso = TipoRecurso.Noticia }, new { @class = "btn btn-valoraciones btn-sm" })
+
+                            </div>
+
+                            <div class="noticias-valorar">
+                                @Html.ActionLink("☆ Escribir una valoración", "Create", "Valoraciones", new { recursoID = item.NoticiaId, tipoRecurso = TipoRecurso.Noticia }, null)
+                            </div>
+
+                            @if (User.Identity.IsAuthenticated && item.UserId == currentUserId)
+                            {
+                                <div class="noticias-acciones-secundarias">
+
+                                    @Html.ActionLink("Editar", "Edit", new { id = item.NoticiaId }, new { @class = "btn btn-outline-secondary btn-sm" })
+
+                                    @Html.ActionLink("Eliminar", "Delete", new { id = item.NoticiaId }, new { @class = "btn btn-outline-danger btn-sm" })
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-4">
+            Todavía no hay noticias registradas.
+        </div>
+    }
+
+</div>

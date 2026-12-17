@@ -1,0 +1,96 @@
+﻿@model WebAppSosteniaPlus.Models.DemostradorAnalizadorSW
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "Detalle del demostrador o analizador SW";
+    bool esPropietario = Request.IsAuthenticated && Model.UserId == User.Identity.GetUserId();
+}
+
+<style>
+    .form-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+        .form-card .card-header {
+            background: linear-gradient(135deg, #0e7490, #06b6d4);
+            color: #fff;
+            border: 0;
+        }
+
+        .form-card dt {
+            font-size: .8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #0e7490;
+        }
+
+        .form-card dd {
+            margin-bottom: .9rem;
+        }
+
+    .btn-sw {
+        background-color: #0e7490;
+        border-color: #0e7490;
+        color: #fff;
+    }
+
+        .btn-sw:hover {
+            background-color: #0a5a70;
+            border-color: #0a5a70;
+            color: #fff;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card form-card shadow-sm">
+            <div class="card-header py-3">
+                <h2 class="h4 mb-0">@Html.DisplayFor(model => model.Nombre)</h2>
+                <small>Detalle del demostrador o analizador SW</small>
+            </div>
+
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Tipo)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Tipo)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Descripcion)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Descripcion)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Objetivo)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Objetivo)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Tecnologias)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Tecnologias)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.RecursosHWAsociados)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.RecursosHWAsociados)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Resultados)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Resultados)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.PalabrasClave)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.PalabrasClave)</dd>
+                </dl>
+
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+                    @Html.ActionLink("Volver al listado", "Index", null, new { @class = "btn btn-outline-secondary" })
+                    @if (esPropietario)
+                    {
+                        @Html.ActionLink("Editar", "Edit", new { id = Model.DemostradorAnalizadorSWId }, new { @class = "btn btn-sw px-4" })
+                    }
+                </div>
+            </div>
+        </div>
+
+        @* Cuando tengáis creado el partial _Valorar (HU de valoraciones), quitad estos comentarios:
+            @Html.Partial("~/Views/Valoraciones/_Valorar.cshtml",
+                new ViewDataDictionary { { "Titulo", Model.Nombre }, { "Tipo", WebAppSosteniaPlus.Models.TipoRecursoValorado.DemostradorAnalizadorSW } })
+        *@
+    </div>
+</div>
